@@ -1,0 +1,10 @@
+FROM gemma4:31b-it-q4_K_M
+
+# Critical for large codebases — default 4096 will truncate OpenCode's system prompt
+# gemma4:31b supports up to 256K; set as high as your VRAM allows
+PARAMETER num_ctx 131072
+
+# Generous output for large edits
+PARAMETER num_predict 16384
+
+SYSTEM "<|think|>\nYou are an expert coding assistant..."
