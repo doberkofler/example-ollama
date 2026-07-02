@@ -1,6 +1,7 @@
 #!/bin/sh
 
 ollama pull gemma4:12b
+ollama create gemma4:12b-ctx128k -f Modelfile.gemma4:12b-ctx128k
 
 ollama pull gemma4:26b-a4b-it-q8_0
 ollama create gemma4:26b-a4b-it-q8_0-ctx128k -f Modelfile.gemma4:26b-a4b-it-q8_0-ctx128k
