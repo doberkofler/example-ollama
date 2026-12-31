@@ -1,5 +1,92 @@
-**/.DS_Store
+# ---------------------------
+# OS / Filesystem
+# ---------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------------------------
+# Editor / IDE
+# ---------------------------
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------
+# AI
+# ---------------------------
+.opencode
+
+# ---------------------------
+# Logs
+# ---------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ---------------------------
+# Env / Secrets
+# ---------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------
+# Dependency directories
+# ---------------------------
 node_modules/
-.eslintcache
-saved_model
+.pnpm-store/
+.npm/
+
+# ---------------------------
+# Build output
+# ---------------------------
+dist/
+build/
+coverage/
+tmp/
+temp/
+.tmp/
+.temp/
+
+# ---------------------------
+# TypeScript
+# ---------------------------
+*.tsbuildinfo
+
+# ---------------------------
+# Testing
+# ---------------------------
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+
+# ---------------------------
+# Package managers
+# ---------------------------
+# Keep pnpm-lock.yaml; ignore lockfiles from other package managers.
+package-lock.json
+yarn.lock
+
+# ---------------------------
+# Caches
+# ---------------------------
+.cache/
+.oxc_cache
+
+# ---------------------------
+# Misc
+# ---------------------------
+*.tgz
+*.bak
+*.tmp
+
+# ---------------------------
+# Custom
+# ---------------------------
