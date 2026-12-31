@@ -8,7 +8,8 @@
 		"requireCleanWorkingDir": true,
 		"commit": true,
 		"commitMessage": "chore: release ${version}",
-		"tag": "v${version}",
+		"tag": true,
+		"tagName": "v${version}",
 		"tagAnnotation": "Release v${version}",
 		"push": true,
 		"pushArgs": ["--follow-tags"]
