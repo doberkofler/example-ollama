@@ -1,4 +1,10 @@
-const main = async () => {
+import {z} from 'zod';
+
+const GenerateResponseSchema = z.object({
+	response: z.string(),
+});
+
+const main = async (): Promise<void> => {
 	const response = await fetch('http://localhost:11434/api/generate', {
 		method: 'POST',
 		headers: {'Content-Type': 'application/json'},
@@ -8,8 +14,14 @@ const main = async () => {
 			keep_alive: '10m',
 		}),
 	});
-	const data = await response.json();
-	console.log(data.response);
+
+	if (!response.ok) {
+		throw new Error(`Ollama request failed: ${response.status} ${response.statusText}`);
+	}
+
+	const payload: unknown = await response.json();
+	const data = GenerateResponseSchema.parse(payload);
+	process.stdout.write(`${data.response}\n`);
 };
 
-void main();
+await main();

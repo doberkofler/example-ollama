@@ -1,6 +1,6 @@
 import ollama from 'ollama';
 
-const main = async () => {
+const main = async (): Promise<void> => {
 	const response = await ollama.chat({
 		model: 'moondream',
 		messages: [
@@ -10,7 +10,7 @@ const main = async () => {
 			},
 		],
 	});
-	console.log(response.message.content);
+	process.stdout.write(`${response.message.content}\n`);
 };
 
-void main();
+await main();

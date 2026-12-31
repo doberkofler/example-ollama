@@ -1,27 +1,33 @@
 {
-	"name": "tensorflow",
+	"name": "example-ollama",
 	"version": "1.0.0",
-	"description": "",
-	"main": "index.js",
+	"description": "Experiments with Ollama local LLM capabilities.",
+	"license": "MIT",
 	"type": "module",
 	"scripts": {
-		"lint": "tsc && eslint .",
-		"train": "node --experimental-transform-types src/add-numbers/train-model.ts",
-		"predict": "node --experimental-transform-types src/add-numbers/predict.ts",
-		"test": "node --experimental-transform-types src/add-numbers.ts"
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"knip": "knip",
+		"start:test-1": "node src/test-1.ts",
+		"start:test-2": "node src/test-2.ts",
+		"verify": "pnpm run typecheck && pnpm run lint && pnpm run knip && pnpm run format:check"
 	},
-	"author": "",
-	"license": "ISC",
 	"dependencies": {
-		"@eslint/js": "9.23.0",
-		"@types/node": "22.13.13",
-		"@typescript-eslint/eslint-plugin": "8.28.0",
-		"@typescript-eslint/parser": "8.28.0",
-		"eslint": "9.23.0",
-		"ollama": "0.5.14",
-		"prettier": "3.5.3",
-		"typescript": "5.8.2",
-		"typescript-eslint": "8.28.0",
-		"zod": "^3.24.2"
+		"ollama": "0.6.4",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"eslint-plugin-regexp": "3.3.3",
+		"knip": "6.59.0",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "7.1.2"
+	},
+	"engines": {
+		"node": ">=26"
 	}
 }
