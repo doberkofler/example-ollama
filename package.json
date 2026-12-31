@@ -1,7 +1,7 @@
 {
 	"name": "example-ollama",
 	"version": "1.0.0",
-	"description": "Experiments with Ollama local LLM capabilities.",
+	"description": "Examples using Ollama local LLM capabilities from TypeScript together with custom model configurations.",
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
